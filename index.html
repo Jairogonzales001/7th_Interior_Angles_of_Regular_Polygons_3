@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Angles of Regular Polygons - Part 3</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Print Worksheet Section -->
+    <div class="print-worksheet">
+        <div class="worksheet-header">
+            <h1>Interior Angles of Regular Polygons - Part 3</h1>
+            <p class="worksheet-subtitle">Complex Problems and Real-World Applications</p>
+            <div class="worksheet-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+                <span>Period: _______</span>
+            </div>
+            <div class="worksheet-standard">Standards: MA.8.GR.1.6, MA.K12.MTR.7.1</div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Key Formulas</h2>
+            <div class="worksheet-concept-box">
+                <p><strong>Sum of Interior Angles = (n - 2) × 180°</strong></p>
+                <p><strong>Each Interior Angle = (n - 2) × 180° ÷ n</strong></p>
+                <p><strong>Each Exterior Angle = 360° ÷ n</strong></p>
+                <p><strong>Interior + Exterior = 180°</strong></p>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part A: Algebraic Expressions</h2>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">1.</span>
+                    <span>In a regular hexagon, each angle is (3x + 12)°. Find x.</span>
+                    <span class="answer-blank">x = _______</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">2.</span>
+                    <span>In a regular pentagon, each angle is (2x + 20)°. Find x.</span>
+                    <span class="answer-blank">x = _______</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">3.</span>
+                    <span>In a regular decagon, each angle is (5x - 6)°. Find x.</span>
+                    <span class="answer-blank">x = _______</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part B: Find the Number of Sides</h2>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">4.</span>
+                    <span>Each interior angle is 140°. How many sides?</span>
+                    <span class="answer-blank">_______ sides</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">5.</span>
+                    <span>Each interior angle is 162°. How many sides?</span>
+                    <span class="answer-blank">_______ sides</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">6.</span>
+                    <span>The sum of interior angles is 2160°. How many sides?</span>
+                    <span class="answer-blank">_______ sides</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part C: Real-World Applications</h2>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">7.</span>
+                    <span>A stop sign is a regular octagon. What is each interior angle?</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">8.</span>
+                    <span>A soccer ball has regular pentagons. What is each interior angle?</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">9.</span>
+                    <span>Honeycomb cells are regular hexagons. What is each interior angle?</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">10.</span>
+                    <span>A gazebo is shaped like a regular decagon. What is each interior angle?</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interactive Content -->
+    <div class="container no-print">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Interior Angles of Regular Polygons - Part 3</h1>
+                <div class="standards-box">
+                    <span class="standard-tag">MA.8.GR.1.6</span>
+                    <span class="standard-tag">MA.K12.MTR.7.1</span>
+                </div>
+            </div>
+            <button class="worksheet-btn" onclick="printWorksheet()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9V2h12v7"></path>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print Worksheet
+            </button>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+            <div class="phase-indicators">
+                <div class="phase-dot active" data-phase="1">1</div>
+                <div class="phase-dot" data-phase="2">2</div>
+                <div class="phase-dot" data-phase="3">3</div>
+                <div class="phase-dot" data-phase="4">4</div>
+                <div class="phase-dot" data-phase="5">5</div>
+            </div>
+        </div>
+
+        <!-- Phase 1: Introduction -->
+        <div class="content-card active" id="phase1">
+            <div class="phase-header">
+                <span class="phase-number">Phase 1</span>
+                <h2>Complex Problems with Polygon Angles</h2>
+            </div>
+
+            <div class="intro-content">
+                <div class="concept-highlight">
+                    <div class="concept-icon">
+                        <svg viewBox="0 0 120 100" width="100" height="80">
+                            <!-- Stop sign octagon -->
+                            <polygon points="40,20 80,20 100,40 100,70 80,90 40,90 20,70 20,40" fill="none" stroke="#059669" stroke-width="3"/>
+                            <text x="60" y="60" text-anchor="middle" font-size="14" fill="#059669">STOP</text>
+                        </svg>
+                    </div>
+                    <div class="concept-text">
+                        <h3>Polygon Angles in the Real World</h3>
+                        <p>From stop signs to soccer balls, polygon angles are everywhere! Let's solve complex problems using what we've learned.</p>
+                    </div>
+                </div>
+
+                <div class="learning-objectives">
+                    <h3>Today's Learning Objectives</h3>
+                    <ul>
+                        <li>Solve complex problems involving polygon angles</li>
+                        <li>Work with algebraic expressions for polygon angle measures</li>
+                        <li>Determine number of sides given angle information</li>
+                        <li>Apply polygon concepts to real-world contexts</li>
+                    </ul>
+                </div>
+
+                <div class="key-concepts">
+                    <h3>Problem-Solving Strategies</h3>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="strategy-icon">x = ?</div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Algebraic Problems</h4>
+                            <p>If each angle = (expression with x), set it equal to the known angle measure and solve for x.</p>
+                            <p class="example">Example: 3x + 12 = 120 → x = 36</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="strategy-icon">n = ?</div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Finding Number of Sides</h4>
+                            <p>Use the exterior angle! Each exterior = 360° ÷ n</p>
+                            <p class="example">If interior = 140°, exterior = 40°, so n = 360 ÷ 40 = 9</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <div class="strategy-icon">Sum</div>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Working from Sum</h4>
+                            <p>If given the sum, find n first, then each angle.</p>
+                            <p class="example">Sum = 1800° → (n-2)×180 = 1800 → n = 12</p>
+                        </div>
+                    </div>
+
+                    <div class="formula-highlight">
+                        <h4>Key Relationships</h4>
+                        <div class="formula-box">Interior + Exterior = 180°</div>
+                        <div class="formula-box">Exterior = 360° ÷ n</div>
+                        <p class="formula-note">These shortcuts make finding n much easier!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" disabled>Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Video</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Video -->
+        <div class="content-card" id="phase2">
+            <div class="phase-header">
+                <span class="phase-number">Phase 2</span>
+                <h2>Video Lesson</h2>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/9_Y8P3oHwL0"
+                    title="Complex Polygon Angle Problems"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>Use exterior angles to find number of sides quickly: n = 360° ÷ exterior</li>
+                    <li>Set up equations when angles are given as expressions</li>
+                    <li>Interior + Exterior = 180° is a powerful relationship</li>
+                    <li>Real-world objects often use regular polygons for symmetry and strength</li>
+                </ul>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Guided Practice -->
+        <div class="content-card" id="phase3">
+            <div class="phase-header">
+                <span class="phase-number">Phase 3</span>
+                <h2>Guided Practice</h2>
+            </div>
+
+            <p class="phase-description">Work through these complex problems step by step. Complete all 4 exercises to continue.</p>
+
+            <!-- Exercise 1: Algebraic Expression -->
+            <div class="exercise-container" id="exercise1">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 1</span>
+                    <h3>Algebraic Expression</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="polygon-diagram">
+                        <svg viewBox="0 0 200 150" width="200" height="150">
+                            <polygon points="100,20 155,45 155,105 100,130 45,105 45,45" fill="none" stroke="#059669" stroke-width="3"/>
+                            <text x="100" y="75" text-anchor="middle" font-size="11" fill="#059669">(3x + 12)°</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>In a regular hexagon, each interior angle is (3x + 12)°.</p>
+                        <p><strong>Find the value of x.</strong></p>
+                        <p class="hint">First, find what each angle of a hexagon actually equals.</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex1-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>What is each interior angle of a regular hexagon?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <span>Each angle =</span>
+                            <input type="number" id="ex1-angle" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep1Ex1()">Check</button>
+                            <span class="result-badge" id="ex1-result1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Set up equation: 3x + 12 = 120. Solve for x.</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <span>x =</span>
+                            <input type="number" id="ex1-x" placeholder="?">
+                            <button class="check-btn" onclick="checkStep2Ex1()">Check</button>
+                            <span class="result-badge" id="ex1-result2"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>x = 36 (Check: 3(36) + 12 = 108 + 12 = 120°)</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(1)">Continue to Exercise 2</button>
+                </div>
+            </div>
+
+            <!-- Exercise 2: Real-World Application -->
+            <div class="exercise-container" id="exercise2" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 2</span>
+                    <h3>Real-World: Stop Sign</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="polygon-diagram">
+                        <svg viewBox="0 0 200 150" width="200" height="150">
+                            <polygon points="70,20 130,20 160,50 160,100 130,130 70,130 40,100 40,50" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+                            <text x="100" y="80" text-anchor="middle" font-size="16" fill="white" font-weight="bold">STOP</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>A stop sign is shaped like a regular octagon (8 sides).</p>
+                        <p><strong>What is the measure of each interior angle?</strong></p>
+                        <p class="hint">Use the formula: Each angle = (n-2) × 180° ÷ n</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex2-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>Find the sum: (8 - 2) × 180 = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <span>Sum =</span>
+                            <input type="number" id="ex2-sum" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep1Ex2()">Check</button>
+                            <span class="result-badge" id="ex2-result1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Divide by 8: 1080 ÷ 8 = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <span>Each angle =</span>
+                            <input type="number" id="ex2-each" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep2Ex2()">Check</button>
+                            <span class="result-badge" id="ex2-result2"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>Each interior angle of a stop sign = 135°</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(2)">Continue to Exercise 3</button>
+                </div>
+            </div>
+
+            <!-- Exercise 3: Finding Number of Sides -->
+            <div class="exercise-container" id="exercise3" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 3</span>
+                    <h3>Finding Number of Sides</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="polygon-diagram">
+                        <svg viewBox="0 0 200 150" width="200" height="150">
+                            <polygon points="100,15 145,30 165,70 155,115 115,135 85,135 45,115 35,70 55,30" fill="none" stroke="#059669" stroke-width="3"/>
+                            <text x="100" y="80" text-anchor="middle" font-size="12" fill="#059669">140° each</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>A regular polygon has each interior angle measuring 140°.</p>
+                        <p><strong>How many sides does it have?</strong></p>
+                        <p class="hint">Use exterior angles: Interior + Exterior = 180°</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex3-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>Find the exterior angle: 180 - 140 = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <span>Exterior =</span>
+                            <input type="number" id="ex3-ext" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep1Ex3()">Check</button>
+                            <span class="result-badge" id="ex3-result1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Find n: 360 ÷ 40 = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <span>n =</span>
+                            <input type="number" id="ex3-n" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="check-btn" onclick="checkStep2Ex3()">Check</button>
+                            <span class="result-badge" id="ex3-result2"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>The polygon has 9 sides (nonagon)</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(3)">Continue to Exercise 4</button>
+                </div>
+            </div>
+
+            <!-- Exercise 4: Working from Sum -->
+            <div class="exercise-container" id="exercise4" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 4</span>
+                    <h3>Working from the Sum</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="polygon-diagram">
+                        <svg viewBox="0 0 200 150" width="200" height="150">
+                            <polygon points="100,15 135,22 160,50 165,85 150,115 115,135 85,135 50,115 35,85 40,50 65,22" fill="none" stroke="#059669" stroke-width="3"/>
+                            <text x="100" y="75" text-anchor="middle" font-size="11" fill="#059669">Sum = 1800°</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>The sum of interior angles of a regular polygon is 1800°.</p>
+                        <p><strong>What is each interior angle?</strong></p>
+                        <p class="hint">First find n, then divide to get each angle.</p>
+                    </div>
+                </div>
+
+                <div class="step-container visible active" id="ex4-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>Find n: (n-2) × 180 = 1800. What is n?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <span>n =</span>
+                            <input type="number" id="ex4-n" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="check-btn" onclick="checkStep1Ex4()">Check</button>
+                            <span class="result-badge" id="ex4-result1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Find each angle: 1800 ÷ 12 = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <span>Each angle =</span>
+                            <input type="number" id="ex4-each" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep2Ex4()">Check</button>
+                            <span class="result-badge" id="ex4-result2"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>Each interior angle = 150° (12-sided polygon)</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(4)">Continue to Independent Practice</button>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase3Next" disabled>Continue</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Independent Practice -->
+        <div class="content-card" id="phase4">
+            <div class="phase-header">
+                <span class="phase-number">Phase 4</span>
+                <h2>Independent Practice</h2>
+            </div>
+
+            <p class="phase-description">Now try these complex problems on your own! Score: <span id="independentScore">0</span>/10</p>
+
+            <div class="independent-grid">
+                <div class="independent-problem">
+                    <span class="problem-number">1</span>
+                    <div class="problem-content">
+                        <p>Regular pentagon: each angle is (2x + 20)°. Find x.</p>
+                        <div class="input-row">
+                            <span>x =</span>
+                            <input type="number" id="ind1-input" placeholder="?">
+                            <button class="submit-btn" onclick="checkIndependent(1)">Submit</button>
+                            <span class="result-icon" id="ind1-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">2</span>
+                    <div class="problem-content">
+                        <p>A stop sign (octagon): What's each interior angle?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind2-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(2)">Submit</button>
+                            <span class="result-icon" id="ind2-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">3</span>
+                    <div class="problem-content">
+                        <p>Each interior angle is 162°. How many sides?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind3-input" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="submit-btn" onclick="checkIndependent(3)">Submit</button>
+                            <span class="result-icon" id="ind3-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">4</span>
+                    <div class="problem-content">
+                        <p>Sum of angles is 2160°. How many sides?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind4-input" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="submit-btn" onclick="checkIndependent(4)">Submit</button>
+                            <span class="result-icon" id="ind4-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">5</span>
+                    <div class="problem-content">
+                        <p>Each interior angle is 168°. How many sides?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind5-input" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="submit-btn" onclick="checkIndependent(5)">Submit</button>
+                            <span class="result-icon" id="ind5-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">6</span>
+                    <div class="problem-content">
+                        <p>Regular 15-sided polygon: What's each interior angle?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind6-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(6)">Submit</button>
+                            <span class="result-icon" id="ind6-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">7</span>
+                    <div class="problem-content">
+                        <p>Regular hexagon: each angle is (5x - 5)°. Find x.</p>
+                        <div class="input-row">
+                            <span>x =</span>
+                            <input type="number" id="ind7-input" placeholder="?">
+                            <button class="submit-btn" onclick="checkIndependent(7)">Submit</button>
+                            <span class="result-icon" id="ind7-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">8</span>
+                    <div class="problem-content">
+                        <p>Exterior angle is 24°. How many sides?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind8-input" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="submit-btn" onclick="checkIndependent(8)">Submit</button>
+                            <span class="result-icon" id="ind8-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">9</span>
+                    <div class="problem-content">
+                        <p>Sum is 3240°. If regular, what's each angle?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind9-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(9)">Submit</button>
+                            <span class="result-icon" id="ind9-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">10</span>
+                    <div class="problem-content">
+                        <p>Soccer ball pentagons: What's each interior angle?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind10-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(10)">Submit</button>
+                            <span class="result-icon" id="ind10-result"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-score" id="finalScore" style="display: none;">
+                <h3>Practice Complete!</h3>
+                <p>Your Score: <span id="finalScoreNumber"></span></p>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase4Next" disabled>Complete Lesson</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Completion -->
+        <div class="content-card" id="phase5">
+            <div class="phase-header">
+                <span class="phase-number">Phase 5</span>
+                <h2>Lesson Complete!</h2>
+            </div>
+
+            <div class="completion-content">
+                <div class="completion-icon">
+                    <svg viewBox="0 0 100 100" width="100" height="100">
+                        <circle cx="50" cy="50" r="45" fill="#059669" opacity="0.2"/>
+                        <polygon points="50,20 70,35 65,60 35,60 30,35" fill="none" stroke="#059669" stroke-width="4"/>
+                        <path d="M35,55 L45,65 L65,40" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h3>Congratulations!</h3>
+                <p>You've mastered complex polygon angle problems!</p>
+
+                <div class="summary-box">
+                    <h4>What You Learned:</h4>
+                    <ul>
+                        <li>Solving algebraic expressions for polygon angles</li>
+                        <li>Using exterior angles to find number of sides: n = 360° ÷ exterior</li>
+                        <li>Working backwards from sum to find angles</li>
+                        <li>Applying polygon concepts to real-world objects</li>
+                    </ul>
+                </div>
+
+                <div class="score-summary">
+                    <h4>Your Results</h4>
+                    <div class="score-details">
+                        <div class="score-item">
+                            <span class="score-label">Guided Practice</span>
+                            <span class="score-value">4/4</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Independent Practice</span>
+                            <span class="score-value" id="finalIndScore">0/10</span>
+                        </div>
+                        <div class="score-item total">
+                            <span class="score-label">Overall Score</span>
+                            <span class="score-value" id="overallScore">4/14</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="print-summary">
+                    <p><strong>Standards:</strong> MA.8.GR.1.6, MA.K12.MTR.7.1</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="printResults()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9V2h12v7"></path>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print Results
+                    </button>
+                    <button class="action-btn secondary" onclick="restartLesson()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        Restart Lesson
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Results Section -->
+    <div class="print-results">
+        <div class="results-header">
+            <h1>Interior Angles of Regular Polygons - Part 3</h1>
+            <p>Student Results</p>
+            <div class="results-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+            </div>
+            <div class="results-standard">Standards: MA.8.GR.1.6, MA.K12.MTR.7.1</div>
+        </div>
+
+        <div class="results-section">
+            <h2>Guided Practice: 4/4</h2>
+            <p class="results-note">All guided exercises completed successfully.</p>
+        </div>
+
+        <div class="results-section">
+            <h2>Independent Practice Results</h2>
+            <div id="printIndependentResults"></div>
+        </div>
+
+        <div class="results-final">
+            <h2>Final Score: <span id="printFinalScore"></span></h2>
+            <p>Percentage: <span id="printPercentage"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
