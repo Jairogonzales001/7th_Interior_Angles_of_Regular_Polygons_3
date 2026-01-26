@@ -7,7 +7,7 @@ let currentPhase = 1;
 let exercisesCompleted = 0;
 let independentScore = 0;
 let independentAnswered = 0;
-const totalIndependent = 10;
+const totalIndependent = 20;
 
 // Correct answers for independent practice
 const independentAnswers = {
@@ -20,7 +20,17 @@ const independentAnswers = {
     7: 25,    // Hexagon (120°): 5x - 5 = 120, x = 25
     8: 15,    // Exterior 24° → n = 15
     9: 162,   // Sum 3240° → n = 20, each = 162°
-    10: 108   // Pentagon: 108°
+    10: 108,  // Pentagon: 108°
+    11: 22,   // Decagon (144°): 6x + 12 = 144, x = 22
+    12: 120,  // Hexagon (honeycomb): 120°
+    13: 10,   // Interior 144° → exterior 36° → n = 10
+    14: 10,   // Sum 1440° → n = 10
+    15: 12,   // Interior 150° → exterior 30° → n = 12
+    16: 160,  // 18-sided: (18-2)×180/18 = 160°
+    17: 19,   // Nonagon (140°): 7x + 7 = 140, x = 19
+    18: 18,   // Exterior 20° → n = 18
+    19: 160,  // Sum 2880° → n = 18, each = 160°
+    20: 150   // Dodecagon: 150°
 };
 
 // Problem descriptions for print results
@@ -34,7 +44,17 @@ const problemDescriptions = {
     7: "Hexagon: (5x - 5)° - find x",
     8: "Exterior 24° - find sides",
     9: "Sum 3240° - each angle",
-    10: "Soccer ball pentagon - each angle"
+    10: "Soccer ball pentagon - each angle",
+    11: "Decagon: (6x + 12)° - find x",
+    12: "Honeycomb hexagon - each angle",
+    13: "Each angle 144° - find sides",
+    14: "Sum 1440° - find sides",
+    15: "Each angle 150° - find sides",
+    16: "18-sided polygon - each angle",
+    17: "Nonagon: (7x + 7)° - find x",
+    18: "Exterior 20° - find sides",
+    19: "Sum 2880° - each angle",
+    20: "Dodecagon (12 sides) - each angle"
 };
 
 // Track student answers for printing
@@ -81,7 +101,7 @@ function setupEnterKeyListeners() {
     });
 
     // Independent Practice
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 20; i++) {
         document.getElementById(`ind${i}-input`).addEventListener('keypress', function(e) {
             if (e.key === 'Enter') checkIndependent(i);
         });
@@ -370,8 +390,8 @@ function showFinalScore() {
 
 function updateFinalScores() {
     document.getElementById('finalIndScore').textContent = `${independentScore}/${totalIndependent}`;
-    const overallScore = 4 + independentScore;
-    document.getElementById('overallScore').textContent = `${overallScore}/14`;
+    const percentage = Math.round((independentScore / totalIndependent) * 100);
+    document.getElementById('overallScore').textContent = `${independentScore}/${totalIndependent} (${percentage}%)`;
 }
 
 // ========== Print Functions ==========
@@ -406,10 +426,9 @@ function printResults() {
         resultsContainer.appendChild(div);
     }
 
-    const overallScore = 4 + independentScore;
-    const percentage = Math.round((overallScore / 14) * 100);
+    const percentage = Math.round((independentScore / totalIndependent) * 100);
 
-    document.getElementById('printFinalScore').textContent = `${overallScore}/14`;
+    document.getElementById('printFinalScore').textContent = `${independentScore}/${totalIndependent}`;
     document.getElementById('printPercentage').textContent = `${percentage}%`;
 
     document.body.classList.remove('printing-worksheet');

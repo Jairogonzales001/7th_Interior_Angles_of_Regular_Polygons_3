@@ -528,7 +528,7 @@
                 <h2>Independent Practice</h2>
             </div>
 
-            <p class="phase-description">Now try these complex problems on your own! Score: <span id="independentScore">0</span>/10</p>
+            <p class="phase-description">Now try these complex problems on your own! Score: <span id="independentScore">0</span>/20</p>
 
             <div class="independent-grid">
                 <div class="independent-problem">
@@ -660,6 +660,136 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">11</span>
+                    <div class="problem-content">
+                        <p>Regular decagon: each angle is (6x + 12)°. Find x.</p>
+                        <div class="input-row">
+                            <span>x =</span>
+                            <input type="number" id="ind11-input" placeholder="?">
+                            <button class="submit-btn" onclick="checkIndependent(11)">Submit</button>
+                            <span class="result-icon" id="ind11-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">12</span>
+                    <div class="problem-content">
+                        <p>Honeycomb cells are hexagons: What's each interior angle?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind12-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(12)">Submit</button>
+                            <span class="result-icon" id="ind12-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">13</span>
+                    <div class="problem-content">
+                        <p>Each interior angle is 144°. How many sides?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind13-input" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="submit-btn" onclick="checkIndependent(13)">Submit</button>
+                            <span class="result-icon" id="ind13-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">14</span>
+                    <div class="problem-content">
+                        <p>Sum of angles is 1440°. How many sides?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind14-input" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="submit-btn" onclick="checkIndependent(14)">Submit</button>
+                            <span class="result-icon" id="ind14-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">15</span>
+                    <div class="problem-content">
+                        <p>Each interior angle is 150°. How many sides?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind15-input" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="submit-btn" onclick="checkIndependent(15)">Submit</button>
+                            <span class="result-icon" id="ind15-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">16</span>
+                    <div class="problem-content">
+                        <p>Regular 18-sided polygon: What's each interior angle?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind16-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(16)">Submit</button>
+                            <span class="result-icon" id="ind16-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">17</span>
+                    <div class="problem-content">
+                        <p>Regular nonagon: each angle is (7x + 7)°. Find x.</p>
+                        <div class="input-row">
+                            <span>x =</span>
+                            <input type="number" id="ind17-input" placeholder="?">
+                            <button class="submit-btn" onclick="checkIndependent(17)">Submit</button>
+                            <span class="result-icon" id="ind17-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">18</span>
+                    <div class="problem-content">
+                        <p>Exterior angle is 20°. How many sides?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind18-input" placeholder="?">
+                            <span class="unit">sides</span>
+                            <button class="submit-btn" onclick="checkIndependent(18)">Submit</button>
+                            <span class="result-icon" id="ind18-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">19</span>
+                    <div class="problem-content">
+                        <p>Sum is 2880°. If regular, what's each angle?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind19-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(19)">Submit</button>
+                            <span class="result-icon" id="ind19-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">20</span>
+                    <div class="problem-content">
+                        <p>Regular dodecagon (12 sides): What's each interior angle?</p>
+                        <div class="input-row">
+                            <input type="number" id="ind20-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(20)">Submit</button>
+                            <span class="result-icon" id="ind20-result"></span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="final-score" id="finalScore" style="display: none;">
@@ -706,16 +836,12 @@
                     <h4>Your Results</h4>
                     <div class="score-details">
                         <div class="score-item">
-                            <span class="score-label">Guided Practice</span>
-                            <span class="score-value">4/4</span>
-                        </div>
-                        <div class="score-item">
                             <span class="score-label">Independent Practice</span>
-                            <span class="score-value" id="finalIndScore">0/10</span>
+                            <span class="score-value" id="finalIndScore">0/20</span>
                         </div>
                         <div class="score-item total">
-                            <span class="score-label">Overall Score</span>
-                            <span class="score-value" id="overallScore">4/14</span>
+                            <span class="score-label">Final Grade</span>
+                            <span class="score-value" id="overallScore">0/20 (0%)</span>
                         </div>
                     </div>
                 </div>
@@ -755,11 +881,6 @@
                 <span>Date: _____________</span>
             </div>
             <div class="results-standard">Standards: MA.8.GR.1.6, MA.K12.MTR.7.1</div>
-        </div>
-
-        <div class="results-section">
-            <h2>Guided Practice: 4/4</h2>
-            <p class="results-note">All guided exercises completed successfully.</p>
         </div>
 
         <div class="results-section">
